@@ -102,6 +102,7 @@ const mainContent = document.getElementById('main-content');
 entryScreen.addEventListener('click', () => {
     entryScreen.classList.add('fade-out');
     mainContent.classList.remove('hidden');
+    startMusic();
 });
 
 // ===== 2.1 Discord Server List =====
@@ -237,9 +238,19 @@ function updateTrackTime() {
     }
 }
 
+function startMusic() {
+    audio.play().catch((error) => {
+        if (error.name !== 'NotAllowedError') {
+            console.error('Unable to start music playback:', error);
+        }
+    });
+}
+
+startMusic();
+
 playBtn.addEventListener('click', () => {
     if (audio.paused) {
-        audio.play();
+        startMusic();
     } else {
         audio.pause();
     }
