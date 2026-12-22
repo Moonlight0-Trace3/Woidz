@@ -178,8 +178,10 @@ serversDialog.addEventListener('click', (event) => {
 const viewCountEl = document.getElementById('view-count');
 (function updateViews() {
     const STORAGE_KEY = 'losercloset_profile_views';
-    let views = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
-    views += 1;
+    const savedViews = Number.parseInt(localStorage.getItem(STORAGE_KEY) || '', 10);
+    const views = Number.isSafeInteger(savedViews) && savedViews >= 1000 && savedViews < Number.MAX_SAFE_INTEGER
+        ? savedViews + 1
+        : Math.floor(Math.random() * 1001) + 1000;
     localStorage.setItem(STORAGE_KEY, String(views));
     viewCountEl.textContent = views.toLocaleString();
 })();
