@@ -102,6 +102,7 @@ const mainContent = document.getElementById('main-content');
 entryScreen.addEventListener('click', () => {
     entryScreen.classList.add('fade-out');
     mainContent.classList.remove('hidden');
+    startMusic();
 });
 
 // ===== 2.1 Discord Server List =====
@@ -177,8 +178,10 @@ serversDialog.addEventListener('click', (event) => {
 const viewCountEl = document.getElementById('view-count');
 (function updateViews() {
     const STORAGE_KEY = 'losercloset_profile_views';
-    let views = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
-    views += 1;
+    const savedViews = Number.parseInt(localStorage.getItem(STORAGE_KEY) || '', 10);
+    const views = Number.isSafeInteger(savedViews) && savedViews >= 1000 && savedViews < Number.MAX_SAFE_INTEGER
+        ? savedViews + 1
+        : Math.floor(Math.random() * 1001) + 1000;
     localStorage.setItem(STORAGE_KEY, String(views));
     viewCountEl.textContent = views.toLocaleString();
 })();
@@ -237,9 +240,19 @@ function updateTrackTime() {
     }
 }
 
+function startMusic() {
+    audio.play().catch((error) => {
+        if (error.name !== 'NotAllowedError') {
+            console.error('Unable to start music playback:', error);
+        }
+    });
+}
+
+startMusic();
+
 playBtn.addEventListener('click', () => {
     if (audio.paused) {
-        audio.play();
+        startMusic();
     } else {
         audio.pause();
     }
